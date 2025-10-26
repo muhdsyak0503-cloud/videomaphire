@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Experience</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #7B68EE, #9370DB, #4169E1, #4682B4);
+            color: white;
+            padding: 15px 10px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .page-title {
+            margin-bottom: 20px;
+            font-size: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            font-weight: bold;
+            font-style: italic;
+        }
+        
+        .section-title {
+            margin: 25px 0 15px 0;
+            font-size: 18px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+            font-weight: bold;
+        }
+        
+        .video-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .video-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 8px;
+            padding: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* FRAME PORTRAIT SANGAT KECIL */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 177.778%;
+            height: 0;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            background: #000;
+        }
+        
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 3px;
+        }
+
+        /* Floating animation subtle */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2px); }
+        }
+        
+        .video-card {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .video-row .video-card:nth-child(1) { animation-delay: 0s; }
+        .video-row .video-card:nth-child(2) { animation-delay: 1.5s; }
+
+        /* PASTIKAN BERSEBELAHAN DALAM MOBILE */
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+                padding: 0 5px;
+            }
+            
+            .video-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            
+            .video-card {
+                padding: 6px;
+            }
+            
+            .page-title {
+                font-size: 18px;
+                margin-bottom: 15px;
+            }
+            
+            .section-title {
+                font-size: 16px;
+                margin: 20px 0 12px 0;
+            }
+        }
+
+        /* Untuk screen sangat kecil pun tetap 2 kolum */
+        @media (max-width: 320px) {
+            .video-row {
+                grid-template-columns: 1fr 1fr;
+                gap: 5px;
+            }
+            
+            .video-card {
+                padding: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SECTION 1 -->
+        <h1 class="page-title">Let's learn from the experience!</h1>
+        <div class="video-row">
+            <!-- Video 1 -->
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe allow="fullscreen" 
+                            allowfullscreen 
+                            height="100%" 
+                            src="https://streamable.com/e/au3klc?" 
+                            width="100%" 
+                            style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden;">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Video 2 -->
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe allow="fullscreen" 
+                            allowfullscreen 
+                            height="100%" 
+                            src="https://streamable.com/e/gu7i75?" 
+                            width="100%" 
+                            style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden;">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <h2 class="section-title">Let's learn more!</h2>
+        <div class="video-row">
+            <!-- Video 3 -->
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe allow="fullscreen" 
+                            allowfullscreen 
+                            height="100%" 
+                            src="https://streamable.com/e/zp54vg?" 
+                            width="100%" 
+                            style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden;">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Video 4 -->
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe allow="fullscreen" 
+                            allowfullscreen 
+                            height="100%" 
+                            src="https://streamable.com/e/5x5alm?" 
+                            width="100%" 
+                            style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden;">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth loading for videos
+        document.querySelectorAll('iframe').forEach(iframe => {
+            iframe.addEventListener('load', function() {
+                this.style.opacity = '1';
+            });
+            iframe.style.opacity = '0';
+            iframe.style.transition = 'opacity 0.2s ease';
+        });
+    </script>
+</body>
+</html>
